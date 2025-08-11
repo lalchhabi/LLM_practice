@@ -1,5 +1,6 @@
 from langchain_huggingface import ChatHuggingFace, HuggingFaceEndpoint
-from typing import TypedDict
+from pydantic import BaseModel, Field
+from typing import TypedDict, Literal
 from dotenv import load_dotenv
 import os
 
@@ -14,9 +15,10 @@ llm = HuggingFaceEndpoint(
 model = ChatHuggingFace(llm=llm)
 
 ### Schema
-class product_review(TypedDict):
-    summary: str
-    sentiment: str
+#### Pydantic schema
+class product_review(BaseModel):
+    summary: str = Field(description="Summary of the product",default=None)
+    sentiment: Literal['pos','neg'] = Field(description="Sentiment of the product")
 
 structured_result = model.with_structured_output(product_review)
 
